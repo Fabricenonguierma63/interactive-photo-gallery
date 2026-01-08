@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Photo Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    #image {
+      width: 80%;
+      max-width: 800px;
+      height: 400px;
+      margin: 0 auto 40px auto;
+      border: 5px solid white;
+      border-radius: 15px;
+      background-color: #f0f0f0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      color: #666;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 180px;
+      object-fit: cover;
+      border: 4px solid white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border-color: #ffd700;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: white;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Interactive Photo Gallery</h1>
+  
+  <div id="image">
+    Hover over an image below to display here
+  </div>
+
+  <div class="gallery">
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" 
+      alt="Beautiful mountain landscape with snow peaks"
+      onmouseover="upDate(this)"
+      onmouseout="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop" 
+      alt="Tropical beach with crystal clear water"
+      onmouseover="upDate(this)"
+      onmouseout="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop" 
+      alt="Dense green forest with morning light"
+      onmouseover="upDate(this)"
+      onmouseout="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop" 
+      alt="Misty mountain valley at sunset"
+      onmouseover="upDate(this)"
+      onmouseout="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=300&fit=crop" 
+      alt="Starry night sky over mountains"
+      onmouseover="upDate(this)"
+      onmouseout="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?w=400&h=300&fit=crop" 
+      alt="Autumn forest with colorful leaves"
+      onmouseover="upDate(this)"
+      onmouseout="undo()">
+  </div>
+
+  <div class="footer">
+    <p>JavaScript Interactive Photo Gallery Project</p>
+    <p>&copy; 2024 - Hover over images to preview them above</p>
+  </div>
+
+  <script>
+    /* Function to update the main display when hovering over an image */
+    function upDate(previewPic) {
+      // Step 1: Log to console to verify the function is triggered
+      console.log("upDate function triggered");
+      
+      // Step 2: Log information about the image
+      console.log("Alt text:", previewPic.alt);
+      console.log("Image source:", previewPic.src);
+      
+      // Step 3: Get the element with id="image"
+      const imageDiv = document.getElementById('image');
+      
+      // Step 4: Change the text of the div to the alt text of the image
+      imageDiv.innerHTML = previewPic.alt;
+      
+      // Step 5: Change the background image of the div to the source of the preview image
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      
+      // Optional: Add visual feedback
+      imageDiv.style.color = "white";
+      imageDiv.style.textShadow = "2px 2px 8px rgba(0,0,0,0.8)";
+      imageDiv.style.fontWeight = "bold";
+    }
+
+    /* Function to restore the original state when mouse leaves the image */
+    function undo() {
+      // Log to console to verify the function is triggered
+      console.log("undo function triggered");
+      
+      // Get the element with id="image"
+      const imageDiv = document.getElementById('image');
+      
+      // Restore the original background image (empty)
+      imageDiv.style.backgroundImage = "url('')";
+      
+      // Restore the original text
+      imageDiv.innerHTML = "Hover over an image below to display here";
+      
+      // Restore original text styling
+      imageDiv.style.color = "#666";
+      imageDiv.style.textShadow = "none";
+      imageDiv.style.fontWeight = "normal";
+    }
+  </script>
+</body>
+</html>
